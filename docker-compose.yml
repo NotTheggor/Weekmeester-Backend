@@ -1,0 +1,43 @@
+# Docker Compose voor WeekPlanner PostgreSQL Database
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: weekmenu_postgres
+    environment:
+      POSTGRES_DB: weekmenu
+      POSTGRES_USER: weekmenu_user
+      POSTGRES_PASSWORD: weekmenu_password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database_schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U weekmenu_user -d weekmenu"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: weekmenu_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@weekmenu.nl
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "8080:80"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  default:
+    name: weekmenu_network

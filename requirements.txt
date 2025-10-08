@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+sqlalchemy
+jinja2
+pandas
+bcrypt
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+scikit-learn
+psycopg2-binary
+pydantic[email]
+python-dotenv
+numpy
+beautifulsoup4
+requests
+aiohttp
